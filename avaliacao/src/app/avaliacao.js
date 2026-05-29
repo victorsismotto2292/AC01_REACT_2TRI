@@ -1,5 +1,6 @@
-import { useState } from "react"
+"use client" // Para não dar erro na complilação dos módulos
 
+import { useState } from "react"
 // Prop para acender a estrela (tentei fazer um prop com um css básico pra ficar mais responsivo)
 function Estrela({ acesa }) {
     const estilo = {
