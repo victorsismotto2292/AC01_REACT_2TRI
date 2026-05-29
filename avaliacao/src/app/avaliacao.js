@@ -32,34 +32,34 @@ function GrupoEstrelas({ quantidade }) {
 
 // Componente principal do formulário
 export default function FormularioAvaliacao() {
-    const [nota, setNota] = useState(0)
-    const [inputValor, setInputValor] = useState("")
-    const [enviado, setEnviado] = useState(false)
+    const [nota, setNota] = useState(0) // Setando o estado para 0 pois não foi utilizado ainda
+    const [inputValor, setInputValor] = useState("") // Valor nulo pois o cliente não digitou nenhum valor
+    const [enviado, setEnviado] = useState(false) // Como o valor é 0, useState se torna false
 
     function handleInput(evento) {
-        const valor = Number(evento.target.value)
-        setInputValor(evento.target.value)
+        const valor = Number(evento.target.value) // Constante que utiliza um evento procurador de um valor digitado pelo usuário
+        setInputValor(evento.target.value) // Implementando a constante dentro de uma função
 
-        if (valor >= 1 && valor <= 5) {
+        if (valor >= 1 && valor <= 5) { // Casos de condição:
             setNota(valor)
         } else {
             setNota(0)
         }
     }
 
-    function enviarAvaliacao() {
+    function enviarAvaliacao() { // Casos de condição para o formulário
         if (nota >= 1 && nota <= 5) {
             setEnviado(true)
         }
     }
 
-    function reiniciar() {
-        setNota(0)
-        setInputValor("")
-        setEnviado(false)
+    function reiniciar() { // Pesquisei como fazia uma função para reiniciar o código sem ter de dar F5, criei uma função que faz isso
+        setNota(0) // VALOR INICIAL
+        setInputValor("") // VALOR INICIAL
+        setEnviado(false) // VALOR INICIAL
     }
 
-    if (enviado) {
+    if (enviado) { // Caso verdadeiro - forms
         return (
             <div>
                 <p>Avaliação enviada! Você deu {nota} estrela(s).</p>
@@ -68,6 +68,8 @@ export default function FormularioAvaliacao() {
             </div>
         )
     }
+
+    // FORMULÁRIO QUE SERA EXIBIDO:
 
     return (
         <div>
